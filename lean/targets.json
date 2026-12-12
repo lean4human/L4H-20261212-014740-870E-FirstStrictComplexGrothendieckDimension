@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014740-870E-FirstStrictComplexGrothendieckDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the least positive integer $d$ for which the finite-dimensional complex Grothendieck constant $K_d$ exceeds one. Show that the minimum is $3$ by exhibiting a matrix in dimension three and ruling out every smaller positive dimension. In the Schur multiplier formulation the two required conclusions are\n\n$$\n\\mathcal S_3\\setminus\\operatorname{conv}(\\mathcal D_3)\\ne\\varnothing,\n\\qquad\n\\mathcal S_d\\subseteq\\operatorname{conv}(\\mathcal D_d)\n\\quad\\text{for every integer }1\\le d<3.\n$$",
+          "title": "First strict dimension for the complex Grothendieck constant",
+          "value": "The least dimension locates the first size at which a contractive complex Schur multiplier cannot be expressed as a convex combination of contractive rank-one Schur multipliers."
+        },
+        "zh": {
+          "statement": "求最小正整数 $d$，使有限维复 Grothendieck 常数 $K_d$ 大于一。证明最小值为 $3$，给出一个三维见证矩阵，并排除所有更小的正维数。用 Schur 乘子表述，须证明以下两点。\n\n$$\n\\mathcal S_3\\setminus\\operatorname{conv}(\\mathcal D_3)\\ne\\varnothing,\n\\qquad\n\\mathcal S_d\\subseteq\\operatorname{conv}(\\mathcal D_d)\n\\quad\\text{for every integer }1\\le d<3.\n$$",
+          "title": "有限维复 Grothendieck 常数首次超过一的维数",
+          "value": "最小维数标明了在哪个矩阵阶数首次存在无法写成压缩秩一 Schur 乘子凸组合的压缩复 Schur 乘子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nengkun Yu",
+          "Runyao Duan",
+          "Quanhua Xu"
+        ],
+        "locator": "Section Seven, pages eleven and twelve. Equations Fifteen through Seventeen give the definitions. The last paragraph of page twelve before the acknowledgements asks for the first strict dimension.",
+        "path": "README.md",
+        "prior_credit": "Yu, Duan, and Xu posed the least-dimension question. They credit Davie and Quanhua Xu with independent proofs that the constant in dimension two is one and direct readers to Chapter Five of Gilles Pisier’s book on similarity problems and completely bounded maps.",
+        "revision": "6918adad996718761c7dabc9530adb9b765e3286",
+        "sha256": "9e86953c5e68b943d1f5e5c5aa3d8576119c2b4b79c4ebcd00b2b5465cc4204a"
+      },
+      "state": "preparing",
+      "target_digest": "91a3016f102be390c3804b079d7bcd9432c984dfae605b1e11c258f36198149c"
+    }
+  }
 }
