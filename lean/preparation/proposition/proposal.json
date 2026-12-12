@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$, let $M_d(\\mathbb C)$ be the complex square matrices and define $\\Phi_S(X)=S\\circ X$, where $\\circ$ is entrywise multiplication. The induced trace norm is $\\|\\Phi_S\\|_{1\\to 1}=\\sup_{\\|X\\|_1\\le 1}\\|\\Phi_S(X)\\|_1$, where $\\|X\\|_1$ is the sum of the singular values of $X$. Use the following sets and constant.\n\n$$\n\\begin{aligned}\n\\mathcal S_d &= \\{S\\in M_d(\\mathbb C):\\|\\Phi_S\\|_{1\\to 1}\\le 1\\},\\\\\n\\mathcal D_d &= \\{(\\overline{\\alpha_i}\\beta_j)_{i,j=1}^d:\n \\alpha,\\beta\\in\\mathbb C^d,\\ |\\alpha_i|\\le 1,\\ |\\beta_j|\\le 1\n \\text{ for all } i,j\\},\\\\\nK_d &= \\min\\{K\\ge 0:\\mathcal S_d\\subseteq K\\operatorname{conv}(\\mathcal D_d)\\}.\n\\end{aligned}\n$$\n\nThe convex hull uses finite convex combinations with real weights. Equivalently, $S\\in\\mathcal S_d$ exactly when $S_{ij}=\\langle x_i,y_j\\rangle$ for all $i,j$, with $x_i$ and $y_j$ in the unit ball of a common finite-dimensional complex Hilbert space. The inner product is conjugate-linear in its first argument. The Lean target uses this factorization and the finite convex combination definition.",
+      "id": "schur-unit-ball",
+      "lean_fragment": "  let schurBall : (d : ℕ) → Matrix (Fin d) (Fin d) ℂ → Prop :=\n    fun d A =>\n      ∃ (r : ℕ) (x y : Fin d → Fin r → ℂ),\n        (∀ i, Finset.sum Finset.univ (fun t => Complex.normSq (x i t)) ≤ 1) ∧\n        (∀ j, Finset.sum Finset.univ (fun t => Complex.normSq (y j t)) ≤ 1) ∧\n        ∀ i j, A i j = Finset.sum Finset.univ (fun t => star (x i t) * y j t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal S_d &= \\{S\\in M_d(\\mathbb C):\\|\\Phi_S\\|_{1\\to 1}\\le 1\\},\\\\\n\\mathcal D_d &= \\{(\\overline{\\alpha_i}\\beta_j)_{i,j=1}^d:\n \\alpha,\\beta\\in\\mathbb C^d,\\ |\\alpha_i|\\le 1,\\ |\\beta_j|\\le 1\n \\text{ for all } i,j\\},\\\\\nK_d &= \\min\\{K\\ge 0:\\mathcal S_d\\subseteq K\\operatorname{conv}(\\mathcal D_d)\\}.\n\\end{aligned}\n$$\n\nThe convex hull uses finite convex combinations with real weights. Equivalently, $S\\in\\mathcal S_d$ exactly when $S_{ij}=\\langle x_i,y_j\\rangle$ for all $i,j$, with $x_i$ and $y_j$ in the unit ball of a common finite-dimensional complex Hilbert space. The inner product is conjugate-linear in its first argument. The Lean target uses this factorization and the finite convex combination definition.",
+      "id": "real-rank-one-hull",
+      "lean_fragment": "  let rankOneHull : (d : ℕ) → Matrix (Fin d) (Fin d) ℂ → Prop :=\n    fun d A =>\n      ∃ (m : ℕ) (weights : Fin m → ℝ) (a b : Fin m → Fin d → ℂ),\n        (∀ k, 0 ≤ weights k) ∧\n        (Finset.sum Finset.univ weights = 1) ∧\n        (∀ k i, Complex.normSq (a k i) ≤ 1) ∧\n        (∀ k j, Complex.normSq (b k j) ≤ 1) ∧\n        ∀ i j, A i j = Finset.sum Finset.univ\n          (fun k => (weights k : ℂ) * (star (a k i) * b k j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal S_d &= \\{S\\in M_d(\\mathbb C):\\|\\Phi_S\\|_{1\\to 1}\\le 1\\},\\\\\n\\mathcal D_d &= \\{(\\overline{\\alpha_i}\\beta_j)_{i,j=1}^d:\n \\alpha,\\beta\\in\\mathbb C^d,\\ |\\alpha_i|\\le 1,\\ |\\beta_j|\\le 1\n \\text{ for all } i,j\\},\\\\\nK_d &= \\min\\{K\\ge 0:\\mathcal S_d\\subseteq K\\operatorname{conv}(\\mathcal D_d)\\}.",
+      "id": "positive-strict-dimensions",
+      "lean_fragment": "  let strictDimensions : Set ℕ :=\n    {d | 1 ≤ d ∧ ∃ A, schurBall d A ∧ ¬ rankOneHull d A}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal S_3\\setminus\\operatorname{conv}(\\mathcal D_3)\\ne\\varnothing,\n\\qquad",
+      "id": "dimension-three-witness",
+      "lean_fragment": "  let strictDimensions : Set ℕ :=\n    {d | 1 ≤ d ∧ ∃ A, schurBall d A ∧ ¬ rankOneHull d A}\n  IsLeast strictDimensions 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal S_d\\subseteq\\operatorname{conv}(\\mathcal D_d)\n\\quad\\text{for every integer }1\\le d<3.\n$$",
+      "id": "all-smaller-positive-dimensions",
+      "lean_fragment": "  let strictDimensions : Set ℕ :=\n    {d | 1 ≤ d ∧ ∃ A, schurBall d A ∧ ¬ rankOneHull d A}\n  IsLeast strictDimensions 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6918adad996718761c7dabc9530adb9b765e3286",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies three as the least dimension. It requires a witness in dimension three and containment of the full Schur multiplier ball in the rank-one convex hull in dimensions one and two.",
+      "credit": "Nengkun Yu, Runyao Duan, and Quanhua Xu posed the threshold question in Section Seven of their 2012 first preprint. They credit Davie and Quanhua Xu with independent proofs that the constant equals one in dimension two and cite the closing remark of Chapter Five of Gilles Pisier's 2001 book, volume 1618 of Lecture Notes in Mathematics.",
+      "motivation": "The least strict dimension identifies the smallest matrix size at which a contractive complex Schur multiplier falls outside the convex hull of contractive rank-one Schur multipliers.",
+      "statement": "Determine the least positive integer $d$ for which the finite-dimensional complex Grothendieck constant $K_d$ exceeds one. Show that the minimum is $3$ by exhibiting a matrix in dimension three and ruling out every smaller positive dimension. In the Schur multiplier formulation the two required conclusions are\n\n$$\n\\mathcal S_3\\setminus\\operatorname{conv}(\\mathcal D_3)\\ne\\varnothing,\n\\qquad\n\\mathcal S_d\\subseteq\\operatorname{conv}(\\mathcal D_d)\n\\quad\\text{for every integer }1\\le d<3.\n$$",
+      "title": "First strict dimension for the complex Grothendieck constant"
+    },
+    "zh": {
+      "contribution": "冻结命题将最小维数固定为三，同时要求构造三维见证，并证明一维和二维的整个复 Schur 乘子单位球都包含在秩一乘子凸包中。",
+      "credit": "Nengkun Yu、Runyao Duan 和 Quanhua Xu 在二零一二年首版预印本第七节提出这一最小维数问题。原文将二维取等分别归功于 Davie 和 Quanhua Xu，并指向 Gilles Pisier 于二零零一年出版、列入数学讲义丛书第 1618 卷的著作第五章末评注。",
+      "motivation": "确定常数首次超过一的维数，就能找出最小的矩阵阶数，使得存在诱导迹范数不超过一的复 Schur 乘子，无法写成诱导迹范数不超过一的秩一 Schur 乘子的凸组合。",
+      "statement": "求最小正整数 $d$，使有限维复 Grothendieck 常数 $K_d$ 大于一。证明最小值为 $3$，给出一个三维见证矩阵，并排除所有更小的正维数。用 Schur 乘子表述，须证明以下两点。\n\n$$\n\\mathcal S_3\\setminus\\operatorname{conv}(\\mathcal D_3)\\ne\\varnothing,\n\\qquad\n\\mathcal S_d\\subseteq\\operatorname{conv}(\\mathcal D_d)\n\\quad\\text{for every integer }1\\le d<3.\n$$",
+      "title": "有限维复 Grothendieck 常数首次超过一的维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014740-870E-FirstStrictComplexGrothendieckDimension",
+  "review_scope": {
+    "boundary_cases": "The lower positive sizes are one and two. Dimension zero is excluded. Both the closed ball boundaries and zero-weight convex summands are included.",
+    "correspondence": {
+      "conclusion": "The specified value is three. There must be a ball matrix outside the rank-one hull at size three, and every ball matrix at either smaller positive size must belong to that hull.",
+      "correspondence": "For a fixed positive dimension the least dilation is at least one and is attained. It exceeds one exactly when there is a ball member outside the hull. The two parts of the least-element assertion encode attainment and minimality.",
+      "definitions": "The frozen target uses the common finite-dimensional complex Hilbert factorization for the Schur unit ball and a finite real convex combination of products of bounded complex coefficients for the rank-one hull.",
+      "hypotheses": "The dimension is a positive integer, the coefficient matrices are complex, all vector and coordinate bounds are weak, and all real weights are nonnegative and sum to one.",
+      "reviewer": "site-review-s6IRAZg_euYZK6UmQE80I1uIrRF3p8pT9rQFavATsHU",
+      "scope": "The target answers the full complex Schur multiplier threshold question in the final paragraph on page twelve. The same paragraph separately asks to characterize the extreme points of the whole ball.",
+      "source_statement": "Section Seven of the first preprint asks for the first dimension at which the finite-dimensional complex Grothendieck constant exceeds one. Equations Fifteen through Seventeen fix the definitions."
+    },
+    "dependencies": "Equations Fifteen and Sixteen describe the ball and its generators. Equation Seventeen and the closing paragraph define the least scaling. The target represents all of this using Mathlib finite sums, complex squared moduli and the least-element predicate.",
+    "domains": "The dimensions belong to the positive natural numbers. Square matrices are indexed by the finite set of the chosen size. The vectors are complex and the convex weights are real.",
+    "nonvacuity": "Positive-dimensional balls and convex hulls contain the zero and all-ones matrices. The least-element assertion also explicitly demands a witness in dimension three.",
+    "preparer": "site-publication-6918adad996718761c7dabc9530adb9b765e3286",
+    "reviewer": "site-review-s6IRAZg_euYZK6UmQE80I1uIrRF3p8pT9rQFavATsHU",
+    "source_sha256": "9e86953c5e68b943d1f5e5c5aa3d8576119c2b4b79c4ebcd00b2b5465cc4204a",
+    "target_digest": "91a3016f102be390c3804b079d7bcd9432c984dfae605b1e11c258f36198149c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nengkun Yu",
+      "Runyao Duan",
+      "Quanhua Xu"
+    ],
+    "locator": "Section Seven, pages eleven and twelve. Equations Fifteen through Seventeen give the definitions. The last paragraph of page twelve before the acknowledgements asks for the first strict dimension.",
+    "path": "README.md",
+    "prior_credit": "Yu, Duan, and Xu posed the least-dimension question. They credit Davie and Quanhua Xu with independent proofs that the constant in dimension two is one and direct readers to Chapter Five of Gilles Pisier’s book on similarity problems and completely bounded maps.",
+    "revision": "6918adad996718761c7dabc9530adb9b765e3286",
+    "sha256": "9e86953c5e68b943d1f5e5c5aa3d8576119c2b4b79c4ebcd00b2b5465cc4204a"
+  },
+  "source_digest": "9e86953c5e68b943d1f5e5c5aa3d8576119c2b4b79c4ebcd00b2b5465cc4204a",
+  "sources": {
+    "README.md": {
+      "sha256": "9e86953c5e68b943d1f5e5c5aa3d8576119c2b4b79c4ebcd00b2b5465cc4204a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let schurBall : (d : ℕ) → Matrix (Fin d) (Fin d) ℂ → Prop :=\n    fun d A =>\n      ∃ (r : ℕ) (x y : Fin d → Fin r → ℂ),\n        (∀ i, Finset.sum Finset.univ (fun t => Complex.normSq (x i t)) ≤ 1) ∧\n        (∀ j, Finset.sum Finset.univ (fun t => Complex.normSq (y j t)) ≤ 1) ∧\n        ∀ i j, A i j = Finset.sum Finset.univ (fun t => star (x i t) * y j t)\n  let rankOneHull : (d : ℕ) → Matrix (Fin d) (Fin d) ℂ → Prop :=\n    fun d A =>\n      ∃ (m : ℕ) (weights : Fin m → ℝ) (a b : Fin m → Fin d → ℂ),\n        (∀ k, 0 ≤ weights k) ∧\n        (Finset.sum Finset.univ weights = 1) ∧\n        (∀ k i, Complex.normSq (a k i) ≤ 1) ∧\n        (∀ k j, Complex.normSq (b k j) ≤ 1) ∧\n        ∀ i j, A i j = Finset.sum Finset.univ\n          (fun k => (weights k : ℂ) * (star (a k i) * b k j))\n  let strictDimensions : Set ℕ :=\n    {d | 1 ≤ d ∧ ∃ A, schurBall d A ∧ ¬ rankOneHull d A}\n  IsLeast strictDimensions 3\n",
+    "state": "preparing",
+    "target_digest": "91a3016f102be390c3804b079d7bcd9432c984dfae605b1e11c258f36198149c"
+  },
+  "target_id": "proposition"
+}
