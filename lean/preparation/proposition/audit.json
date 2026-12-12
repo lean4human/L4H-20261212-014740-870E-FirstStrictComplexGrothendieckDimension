@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds are weak inequalities and include vectors of norm one. Zero vectors and even an auxiliary space of dimension zero are permitted and represent the zero matrix.",
+      "clause": "schur-unit-ball",
+      "conclusion": "The coefficient matrix belongs to the trace norm unit ball exactly when it admits the displayed factorization. Lean conjugates the first family and multiplies by the second.",
+      "definitions": "The induced trace norm on the entrywise multiplier corresponds to the cross inner products in Equation Fifteen. In finite coordinates the squared vector norms are sums of squared moduli.",
+      "dependencies": "The representation is the finite-dimensional complex Schur multiplier factorization stated by Yu, Duan, and Xu in Equation Fifteen. Lean expresses that representation with finite sums.",
+      "hypotheses": "The two families use a common complex Hilbert space and each vector in each family belongs to its closed unit ball. The matrix entries have no positivity or unitality hypothesis.",
+      "nonvacuity": "The zero matrix belongs to the ball in every positive dimension by taking both families to be zero. Taking all vectors equal to one unit vector gives the all-ones matrix.",
+      "quantifiers": "For each positive dimension and each complex square matrix, the test uses an existential common finite rank and two vector families, with bounds on all vectors and entry agreement on all pairs.",
+      "scope_and_credit": "Section Seven discusses the entire complex Schur multiplier ball. Equation Fifteen supplies the representation, and the authors pose the threshold question in the last paragraph on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family cannot have total weight one. A family of one summand and weights that include zeros are allowed. A zero factor gives the zero matrix, which Equation Sixteen admits.",
+      "clause": "real-rank-one-hull",
+      "conclusion": "The resulting matrix belongs to the real convex hull of the generators in Equation Sixteen exactly when it has this finite weighted representation.",
+      "definitions": "Every summand uses the conjugate of the row coefficient times the column coefficient. Each complex coefficient has modulus at most one, equivalently squared modulus at most one.",
+      "dependencies": "Equation Sixteen gives the complex coefficients and the coordinatewise bounds. The finite representation is the definition of the real convex hull used in Equation Seventeen.",
+      "hypotheses": "All weights are real and nonnegative and their sum is one. The two coefficient families are independent, with the bounds imposed separately on every summand and coordinate.",
+      "nonvacuity": "The generators already contain the zero matrix and the all-ones matrix. Each is a hull member given by a single real weight of one.",
+      "quantifiers": "For each matrix the convex-hull predicate quantifies existentially over a finite number of summands, real weights and two coefficient families, with entry formulas for every row and column.",
+      "scope_and_credit": "The generator set comes from Yu, Duan, and Xu. Its two independent coefficient families cover all their rank-one Schur multipliers, including the zero case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is excluded before strictness is tested. The scale one is admissible precisely when the required inclusion holds, and the all-ones matrix excludes smaller scales for a positive size.",
+      "clause": "positive-strict-dimensions",
+      "conclusion": "The least scale exceeds one exactly when some ball member lies outside the hull. The finite-dimensional compact hull and the admissible scale from Grothendieck's inequality give an attained least scale.",
+      "definitions": "The paper defines the fixed-dimension constant as the least admissible dilation of the rank-one hull. Because the hull is contained in the ball, failure of inclusion at scale one is strictness.",
+      "dependencies": "The ball and generators come from Equations Fifteen and Sixteen, and Equation Seventeen supplies a finite admissible scale. Compactness of the finite-dimensional convex hull gives attainment.",
+      "hypotheses": "Dimensions are positive and matrices are complex. The all-ones matrix lies in the ball, and the bound of one on the modulus of every hull entry shows that every admissible scale is at least one.",
+      "nonvacuity": "Both the ball and its hull have actual members in positive dimension. Membership of the all-ones matrix also gives a nontrivial lower bound on the dilation constant.",
+      "quantifiers": "For each natural number the strictness predicate requires a positive dimension and at least one matrix in the closed Schur ball that falls outside the rank-one convex hull.",
+      "scope_and_credit": "The final paragraph on page twelve fixes the dimension when defining the constant. The preceding discussion of positive multipliers treats a separate restricted constant with threshold four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Membership of three is a separate requirement even if no smaller natural satisfies strictness. The set difference may contain witnesses on the closed ball boundary.",
+      "clause": "dimension-three-witness",
+      "conclusion": "The membership part of the least-element assertion requires the displayed set difference in dimension three to be nonempty, in agreement with the first required conclusion in the manuscript.",
+      "definitions": "The witness is a member of the set difference of the unit ball and the real convex hull. In Lean this is encoded by membership of three in the set of strict dimensions.",
+      "dependencies": "The witness uses the Schur ball and real convex hull as fixed by the preceding definitions. The least-element predicate requires the proposed minimum itself to belong to the set.",
+      "hypotheses": "The dimension three satisfies the positivity condition. The matrix must obey the closed unit ball criterion, with the two families allowed by the full Schur multiplier definition.",
+      "nonvacuity": "A lower bound on the possible dimensions alone can hold for an empty set. This clause requires an actual matrix at the proposed dimension and rules out that vacuous case.",
+      "quantifiers": "At the single dimension three, there must exist one complex square matrix that admits a ball factorization and admits no finite convex combination of the rank-one generators.",
+      "scope_and_credit": "The original authors ask for the first strict dimension. Three is the manuscript's proposed answer, with the matrix construction assigned to the proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only one and two are smaller positive dimensions. Zero has been excluded by the definition of the strictness set, and dimension three is governed by the separate membership obligation.",
+      "clause": "all-smaller-positive-dimensions",
+      "conclusion": "No dimension one or two can be in the strictness set. Together with the dimension-three witness, this shows that three is the first strict dimension.",
+      "definitions": "The lower-bound part of the least-element predicate says that any positive dimension with an outside-hull witness is at least three. Over the natural numbers this gives exactly the displayed inclusion.",
+      "dependencies": "The implication uses the same ball and hull as Equations Fifteen and Sixteen. Davie and Quanhua Xu are credited for the dimension-two equality via Pisier's Chapter Five remark.",
+      "hypotheses": "The small cases are all positive sizes less than three. The implication applies to the entire Schur ball in each case, with no assumptions of positivity or a prescribed diagonal.",
+      "nonvacuity": "There are matrices in both smaller-dimensional balls, including the zero and the all-ones matrices. The containment has mathematical content for all other ball members as well.",
+      "quantifiers": "For every positive integer below three and every matrix at that size, membership in the Schur ball entails membership in the real convex hull of rank-one generators.",
+      "scope_and_credit": "Excluding both smaller positive dimensions is part of the threshold question posed by Yu, Duan, and Xu. The known dimension-two equality is partial prior work on that question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a4b7358ca769f53531c6eaf615f28202317779dc91f3431305cea88e2ff2f614",
+  "repository": "lean4human/L4H-20261212-014740-870E-FirstStrictComplexGrothendieckDimension",
+  "reviewer_operation": "site-review-s6IRAZg_euYZK6UmQE80I1uIrRF3p8pT9rQFavATsHU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first preprint gives the induced trace norm and Schur multiplier action before Section Seven. Equations Fifteen and Sixteen fix the complex ball and rank-one generators, and Equation Seventeen with the final paragraph on page twelve fixes the constant for a given dimension and asks for the first strict dimension. The complete frozen statement includes positivity of the dimension, both sets with their defining bounds, existence of a witness in dimension three, and exclusion of every smaller positive dimension. The paper's extreme-point characterization and the diamond-distance questions are independently posed.",
+  "source_digest": "9e86953c5e68b943d1f5e5c5aa3d8576119c2b4b79c4ebcd00b2b5465cc4204a",
+  "target_id": "proposition"
+}

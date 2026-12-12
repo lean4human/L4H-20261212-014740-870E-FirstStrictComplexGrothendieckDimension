@@ -24,6 +24,30 @@
           "value": "最小维数标明了在哪个矩阵阶数首次存在无法写成压缩秩一 Schur 乘子凸组合的压缩复 Schur 乘子。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower positive sizes are one and two. Dimension zero is excluded. Both the closed ball boundaries and zero-weight convex summands are included.",
+        "correspondence": {
+          "conclusion": "The specified value is three. There must be a ball matrix outside the rank-one hull at size three, and every ball matrix at either smaller positive size must belong to that hull.",
+          "correspondence": "For a fixed positive dimension the least dilation is at least one and is attained. It exceeds one exactly when there is a ball member outside the hull. The two parts of the least-element assertion encode attainment and minimality.",
+          "definitions": "The frozen target uses the common finite-dimensional complex Hilbert factorization for the Schur unit ball and a finite real convex combination of products of bounded complex coefficients for the rank-one hull.",
+          "hypotheses": "The dimension is a positive integer, the coefficient matrices are complex, all vector and coordinate bounds are weak, and all real weights are nonnegative and sum to one.",
+          "reviewer": "site-review-s6IRAZg_euYZK6UmQE80I1uIrRF3p8pT9rQFavATsHU",
+          "scope": "The target answers the full complex Schur multiplier threshold question in the final paragraph on page twelve. The same paragraph separately asks to characterize the extreme points of the whole ball.",
+          "source_statement": "Section Seven of the first preprint asks for the first dimension at which the finite-dimensional complex Grothendieck constant exceeds one. Equations Fifteen through Seventeen fix the definitions."
+        },
+        "dependencies": "Equations Fifteen and Sixteen describe the ball and its generators. Equation Seventeen and the closing paragraph define the least scaling. The target represents all of this using Mathlib finite sums, complex squared moduli and the least-element predicate.",
+        "domains": "The dimensions belong to the positive natural numbers. Square matrices are indexed by the finite set of the chosen size. The vectors are complex and the convex weights are real.",
+        "evidence": {
+          "audit_sha256": "c0908767d453f0b4d3ea68a26886635b2a8cde46e1a436e83bf800325c7bd470",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a4b7358ca769f53531c6eaf615f28202317779dc91f3431305cea88e2ff2f614"
+        },
+        "nonvacuity": "Positive-dimensional balls and convex hulls contain the zero and all-ones matrices. The least-element assertion also explicitly demands a witness in dimension three.",
+        "preparer": "site-publication-6918adad996718761c7dabc9530adb9b765e3286",
+        "reviewer": "site-review-s6IRAZg_euYZK6UmQE80I1uIrRF3p8pT9rQFavATsHU",
+        "source_sha256": "9e86953c5e68b943d1f5e5c5aa3d8576119c2b4b79c4ebcd00b2b5465cc4204a",
+        "target_digest": "91a3016f102be390c3804b079d7bcd9432c984dfae605b1e11c258f36198149c"
+      },
       "source": {
         "authors": [
           "Nengkun Yu",
@@ -36,7 +60,7 @@
         "revision": "6918adad996718761c7dabc9530adb9b765e3286",
         "sha256": "9e86953c5e68b943d1f5e5c5aa3d8576119c2b4b79c4ebcd00b2b5465cc4204a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91a3016f102be390c3804b079d7bcd9432c984dfae605b1e11c258f36198149c"
     }
   }
